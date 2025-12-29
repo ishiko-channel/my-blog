@@ -1,36 +1,25 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { Zen_Maru_Gothic } from "next/font/google";
-// 作ったHeaderコンポーネントを読み込む
+// 👇 1. 明朝体を読み込む（Zen Maru Gothicはさようならや…）
+import { Zen_Old_Mincho } from "next/font/google";
 import Header from "@/components/Header";
 import { GoogleAnalytics } from '@next/third-parties/google'
 
-const zenMaru = Zen_Maru_Gothic({ subsets: ["latin"], weight: ["500", "700"] });
+// 👇 2. 明朝体の設定
+const zenMincho = Zen_Old_Mincho({ 
+  subsets: ["latin"], 
+  weight: ["400", "700", "900"], // 小説なら太さのバリエーション大事
+  variable: '--font-zen-mincho', // Tailwindで使えるように変数を定義
+});
 
 export const metadata: Metadata = {
-  // 1. ここを追加！ (あなたのドメイン)
   metadataBase: new URL('https://ishiko-daily.com'),
-
   title: {
-    template: '%s | いしこの日常ログ (Ishiko Daily)', 
-    default: "いしこの日常ログ | ダイエットと日々の記録ブログ",
+    template: '%s | いしこの短編録', // タイトルも文学的に
+    default: "いしこの短編録 | 日々の欠片を綴る",
   },
-  description: "いしこ(Ishiko)の日常ブログ。ダイエット記録や、日々の生活で感じた美学を綴っています。",
-  icons: {
-    icon: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍋</text></svg>',
-  },
-  // 2. ついでにSNSシェア用の設定もしておくと完璧
-  openGraph: {
-    title: "いしこの日常ログ (Ishiko Daily)",
-    description: "いしこの秘密基地｜日常の記録とダイエット日記",
-    url: 'https://ishiko-daily.com',
-    siteName: "Ishiko's Daily Log",
-    locale: 'ja_JP',
-    type: 'website',
-  },
-  verification: {
-    google: 'f_FsLRqXYUZgW-fSJH4Yp-iuTrRi6q01QWFSPlVGqq0',
-  },
+  description: "日々の生活で拾い集めた言葉の記録。",
+  // ... (アイコンなどはそのままでOK)
 };
 
 export default function RootLayout({
@@ -40,22 +29,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`bg-yellow-50 text-gray-700 min-h-screen flex flex-col ${zenMaru.className}`}>
+      {/* 👇 3. 背景色を「bg-stone-50」(石っぽい落ち着いた白) に変更。フォントも適用 */}
+      <body className={`bg-[#fcfbf9] text-[#2b2b2b] min-h-screen flex flex-col ${zenMincho.className} antialiased`}>
         
-        {/* Step 1で作ったヘッダーをここに配置 */}
+        {/* ヘッダーは一旦そのまま置いとくけど、後でデザイン変えたくなるかもな */}
         <Header />
 
         <main className="flex-grow w-full">
           {children}
         </main>
 
-        <footer className="bg-yellow-100 text-yellow-800 py-10 text-center text-sm border-t border-yellow-200 mt-auto">
-           <div className="flex justify-center gap-4 mb-4 font-medium">
-            <a href="/" className="hover:text-yellow-600 transition">Home</a>
-            <a href="/journal" className="hover:text-yellow-600 transition">Journal</a>
-            <a href="/profile" className="hover:text-yellow-600 transition">Profile</a>
-          </div>
-          <p className="opacity-70">© 2025 いしこの日常ログ.</p>
+        <footer className="bg-[#fcfbf9] text-stone-500 py-10 text-center text-sm border-t border-stone-200 mt-auto">
+           {/* ... Footerの中身 ... */}
+           <p className="opacity-70 font-serif">© 2025 いしこの短編録.</p>
         </footer>
 
         <GoogleAnalytics gaId="G-VBQH368MR9" />

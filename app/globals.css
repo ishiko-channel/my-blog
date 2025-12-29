@@ -2,25 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
-/* 記事内の画像のキャプション（注釈）のデザイン */
-.prose figcaption {
-  text-align: center;      /* 真ん中に寄せる */
-  font-size: 0.875rem;     /* 文字を少し小さく */
-  color: #888;             /* 色をグレーに */
-  margin-top: 0.5rem;      /* 画像との隙間 */
-  font-family: var(--font-zen-maru); /* 丸ゴシックを適用 */
+/* 👇 小説用のカスタムCSS */
+@layer utilities {
+  /* 縦書きモードのクラス */
+  .tategaki {
+    writing-mode: vertical-rl; /* 縦書き・右から左へ */
+    text-orientation: upright; /* 英数字も立てる（好みで mixed にしてもOK） */
+    line-height: 2.0;          /* 行間は広めが小説っぽい */
+    letter-spacing: 0.05em;    /* 文字間も少し空ける */
+  }
+
+  /* 横スクロールエリアの隠蔽（スクロールバーを消すとおしゃれ） */
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 }
 
-/* ついでに画像自体も角丸にしておく */
-.prose img {
-  border-radius: 0.75rem;  /* 角を丸く */
+/* 記事内のスタイル調整（Tailwind Typographyの上書き） */
+.prose {
+  max-width: none; /* 幅制限を解除（縦書きは横に伸びるから） */
+  color: #2b2b2b;  /* 墨色 */
 }
 
-.prose img + em {
-  display: block;          /* 改行してブロックにする */
-  font-style: normal;      /* 斜体を解除して普通の文字に */
-  font-size: 0.85rem;      /* 文字を小さく */
-  color: #888;             /* グレーにする */
-  margin-top: 0.5rem;      /* 画像との隙間を少し空ける */
-  font-family: var(--font-zen-maru); /* 丸ゴシックにする */
+/* 縦書きの中での画像の扱い */
+.tategaki img {
+  max-height: 80vh; /* 画面からはみ出さないように */
+  width: auto;      /* 高さに合わせて幅を自動調整 */
+  margin-left: 1rem;
+  margin-right: 1rem;
+  border-radius: 4px; /* 角丸は控えめに */
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* 引用文のデザインを「しおり」っぽく */
+.prose blockquote {
+  border-left: none;
+  border-top: 1px solid #d6d3d1; /* 上に線 */
+  border-bottom: 1px solid #d6d3d1; /* 下に線 */
+  font-style: italic;
+  padding: 1rem 0;
+  color: #57534e;
 }
